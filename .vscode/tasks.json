@@ -1,0 +1,568 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run project tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test",
+				"-q"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Rebuild frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start MongoDB",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"up",
+				"-d",
+				"mongodb"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start development app",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check MongoDB",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"if (Get-Command mongod -ErrorAction SilentlyContinue) { mongod --version | Select-Object -First 1 } elseif (Get-Service MongoDB -ErrorAction SilentlyContinue) { Get-Service MongoDB | Format-Table -AutoSize } else { 'MongoDB not found' }"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify app ports",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"Promise.all(['http://127.0.0.1:5173','http://127.0.0.1:8000/docs'].map(async u=>{try{const r=await fetch(u);console.log(u,r.status)}catch(e){console.log(u,'NOT READY')}}))"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check frontend URL",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"--max-time",
+				"5",
+				"http://127.0.0.1:5173/"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start frontend only",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev:web"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Rebuild after syntax fix",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check winget",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"--version"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Search MongoDB package",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"search",
+				"MongoDB.Server"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install MongoDB",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"install",
+				"-e",
+				"--id",
+				"MongoDB.Server",
+				"--accept-source-agreements",
+				"--accept-package-agreements"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start MongoDB service",
+			"type": "shell",
+			"command": "net",
+			"args": [
+				"start",
+				"MongoDB"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start full MediConnect",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Prepare MongoDB data",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"if not exist C:\\data\\db mkdir C:\\data\\db"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Create MongoDB data directory",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"require('fs').mkdirSync('C:\\\\data\\\\db',{recursive:true})"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run MongoDB server",
+			"type": "shell",
+			"command": "C:\\Program Files\\MongoDB\\Server\\9.0\\bin\\mongod.exe",
+			"args": [
+				"--dbpath",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform\\server",
+				"--bind_ip",
+				"127.0.0.1",
+				"--port",
+				"27017"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart full MediConnect",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build polished website",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Indian rupee update",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test complete modules",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test",
+				"-q"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run complete module tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test",
+				"-q"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify complete module tests",
+			"type": "shell",
+			"command": "npm test",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build India edition",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test India edition",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test",
+				"-q"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart India edition",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start India API",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev:api"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build fraud safety module",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start fraud-enabled API",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"uvicorn",
+				"backend.app:app",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8001",
+				"--reload"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart fraud frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev:web"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop stale Vite process",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"process.kill(25992, 'SIGTERM')"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop exact stale Vite PID",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"process.kill(25992)"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start fresh frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev:web",
+				"--",
+				"--bypass-lock"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build MediConnect frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run MediConnect development stack",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify MediConnect build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Inspect Git repository status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Prepare project Git repository",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"init"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check project Git remotes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"remote",
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check project status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"status",
+				"--short"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Git configuration",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"config",
+				"--get",
+				"user.name"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Get configured email",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"config",
+				"--get",
+				"user.email"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify GitHub CLI login",
+			"type": "shell",
+			"command": "gh",
+			"args": [
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit MediConnect project",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"add",
+				"-A",
+				"&&",
+				"git",
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"commit",
+				"-m",
+				"Add MediConnect pharmacy platform",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage MediConnect project",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"add",
+				"-A"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

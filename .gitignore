@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+server/*.sqlite
+server/*.sqlite-shm
+server/*.sqlite-wal
+server/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
