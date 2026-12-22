@@ -72,6 +72,20 @@ docker compose up --build
 
 The web app is served at <http://127.0.0.1:5173/>; Compose routes `/api` and WebSocket upgrades through Nginx to FastAPI. Stop with `docker compose down`; the named MongoDB volume persists. `docker compose down -v` deletes that database volume.
 
+## Vercel
+
+Vercel cannot reach the local MongoDB process or `127.0.0.1:27017`. Set these Project Environment Variables before deploying:
+
+- `MONGO_URI=mongodb+srv://<user>:<password>@<cluster>/<database>?retryWrites=true&w=majority`
+- `MONGO_DATABASE=mediconnect`
+- `JWT_SECRET=<a-random-secret-of-at-least-32-characters>`
+- `APP_ENV=production`
+- `COOKIE_SECURE=true`
+- `CORS_ORIGINS=https://<your-vercel-domain>.vercel.app`
+- `SEED_DEMO_DATA=true`
+
+Allow network access from Vercel in MongoDB Atlas. Redeploy after changing environment variables. For local development, use `MONGO_URI=mongodb://127.0.0.1:27017/mediconnect`.
+
 ## Tests
 
 ```powershell
