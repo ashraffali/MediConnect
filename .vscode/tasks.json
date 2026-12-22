@@ -563,6 +563,205 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Create MediConnect commit",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"commit",
+				"-m",
+				"Add MediConnect pharmacy platform",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install GitHub CLI",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"install",
+				"--id",
+				"GitHub.cli",
+				"--exact",
+				"--accept-package-agreements",
+				"--accept-source-agreements"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Sign in to GitHub CLI",
+			"type": "shell",
+			"command": "gh",
+			"args": [
+				"auth",
+				"login",
+				"--hostname",
+				"github.com",
+				"--git-protocol",
+				"https",
+				"--web"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Sign in to GitHub CLI by path",
+			"type": "shell",
+			"command": "C:\\Program Files\\GitHub CLI\\gh.exe",
+			"args": [
+				"auth",
+				"login",
+				"--hostname",
+				"github.com",
+				"--git-protocol",
+				"https",
+				"--web"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Locate GitHub CLI executable",
+			"type": "shell",
+			"command": "Get-ChildItem",
+			"args": [
+				"C:\\",
+				"-Filter",
+				"gh.exe",
+				"-Recurse",
+				"-ErrorAction",
+				"SilentlyContinue",
+				"|",
+				"Select-Object",
+				"-First",
+				"10",
+				"-ExpandProperty",
+				"FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Sign in through WinGet link",
+			"type": "shell",
+			"command": "C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WinGet\\Links\\gh.exe",
+			"args": [
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find GitHub CLI executable",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-ChildItem 'C:\\Program Files','C:\\Program Files (x86)',$env:LOCALAPPDATA -Filter gh.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Refresh GitHub CLI path",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& { $env:PATH = [Environment]::GetEnvironmentVariable('PATH','Machine')+';'+[Environment]::GetEnvironmentVariable('PATH','User'); Get-Command gh -All -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source }"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Add MediConnect GitHub remote",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"remote",
+				"add",
+				"origin",
+				"https://github.com/ashraffali/MediConnect.git"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Rename main branch",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"branch",
+				"-M",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push MediConnect to GitHub",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"push",
+				"-u",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install MediConnect dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build MediConnect for Vercel",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Stage Vercel deployment fixes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\ADMIN\\OneDrive\\Desktop\\medicine-platform",
+				"add",
+				"."
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
