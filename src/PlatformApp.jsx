@@ -171,9 +171,8 @@ function App() {
   }, [currentPharmacy, profileForm.name]);
   const query = search.trim().toLowerCase();
   const matchingMedicines = medicines.filter((medicine) => !query
-    || medicine.name.toLowerCase().includes(query)
-    || medicine.generic_name.toLowerCase().includes(query)
-    || medicine.strength.toLowerCase().includes(query))
+    || [medicine.name, medicine.generic_name, medicine.strength, medicine.form, medicine.category, ...(medicine.aliases || [])]
+      .some((value) => value?.toLowerCase().includes(query)))
     .filter((medicine) => !strengthFilter || medicine.strength === strengthFilter)
     .filter((medicine) => !categoryFilter || medicine.category === categoryFilter);
   const activeMedicine = selectedMedicine || matchingMedicines[0] || null;
@@ -556,7 +555,7 @@ function App() {
                   <div className="result-meta-row"><span className="result-price">{stock ? formatInr(stock.price) : 'Ask pharmacy'}{stock && <small> / pack</small>}</span><span className="freshness"><Clock3 size={12} />{timeAgo(stock?.updated_at || pharmacy.updated_at)}</span></div>
                   <div className="result-actions"><button className="primary-button" disabled={busy || (!stock?.available && stock)} onClick={() => stock?.available ? (setReservation(pharmacy), setQuantity(1)) : submitAvailabilityRequest(pharmacy)}>{stock?.available ? 'Request reservation' : 'Request availability'} <ArrowRight size={14} /></button><a href={`tel:${pharmacy.phone}`} aria-label={`Call ${pharmacy.name}`}><Phone size={15} /><span>Call</span></a></div>
                 </article>)}
-                {pharmacyResults.length === 0 && <div className="empty-panel"><div><Search size={21} /></div><h3>{activeMedicine ? 'No nearby stock found' : 'Start with a medicine name'}</h3><p>{activeMedicine ? 'No verified pharmacy currently reports this medicine available in your area.' : 'Search by brand or generic name to compare pharmacy availability.'}</p></div>}
+                {pharmacyResults.length === 0 && <div className="empty-panel"><div><Search size={21} /></div><h3>{activeMedicine ? 'No nearby stock found' : query ? 'Medicine not in catalog' : 'Start with a medicine name'}</h3><p>{activeMedicine ? 'No verified pharmacy currently reports this medicine available in your area.' : query ? `No catalog entry matches "${search}". Ask an administrator to add it.` : 'Search by brand or generic name to compare pharmacy availability.'}</p></div>}
               </div>
               <aside className="patient-map-panel">
                 <div className="map-title"><div><span>PHARMACY LOCATIONS</span><h3>Near {location.label}</h3></div><button onClick={useMyLocation} title="Use my location"><MapPin size={15} /></button></div>
