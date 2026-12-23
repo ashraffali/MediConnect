@@ -316,6 +316,12 @@ td small { color: #929b93; font-size: 8px; line-height: 1.5; }
 .medicine-editor label { display: flex; flex-direction: column; gap: 5px; color: #59665d; font-size: 9px; font-weight: 700; }
 .medicine-editor input { width: 100%; height: 35px; padding: 0 9px; border: 1px solid #e1e7df; border-radius: 2px; background: white; color: var(--ink); font-size: 10px; font-weight: 400; }
 .medicine-editor .primary-button { min-height: 35px; white-space: nowrap; }
+.catalog-search-row { margin: 13px 0 8px; display: flex; align-items: center; gap: 9px; }
+.catalog-search { min-height: 36px; flex: 1; padding: 0 10px; display: flex; align-items: center; gap: 8px; border: 1px solid #e1e7df; background: white; color: #78847b; }
+.catalog-search:focus-within { border-color: #a6bdaa; box-shadow: 0 0 0 3px rgba(34,92,73,.06); }
+.catalog-search input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 10px; }
+.catalog-search input::placeholder { color: #a5aea6; }
+.catalog-empty { padding: 22px 14px; color: #78847b; font-size: 10px; text-align: center; }
 .metric-grid { margin-bottom: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .metric-card { min-height: 112px; padding: 13px 14px; border: 1px solid #e4e9e2; background: white; }
 .metric-card > div { display: flex; align-items: center; justify-content: space-between; color: #89948b; font-size: 9px; }

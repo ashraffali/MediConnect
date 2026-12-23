@@ -61,6 +61,7 @@ function App() {
   const [lampOn, setLampOn] = useState(true);
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '', pharmacyName: '', address: '', phone: '', license: '' });
   const [search, setSearch] = useState('');
+  const [medicineCatalogSearch, setMedicineCatalogSearch] = useState('');
   const [strengthFilter, setStrengthFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [selectedMedicine, setSelectedMedicine] = useState(null);
@@ -196,6 +197,10 @@ function App() {
     : [];
   const notifications = data?.notifications || [];
   const unreadCount = notifications.filter((item) => !item.read).length;
+  const catalogQuery = medicineCatalogSearch.trim().toLowerCase();
+  const filteredCatalogMedicines = (adminReport?.medicines || []).filter((medicine) => !catalogQuery
+    || [medicine.name, medicine.generic_name, medicine.strength, medicine.form, medicine.category, ...(medicine.aliases || [])]
+      .some((value) => value?.toLowerCase().includes(catalogQuery)));
 
   async function refresh(nextLocation) {
     try { await loadData(nextLocation); }
@@ -703,7 +708,11 @@ function App() {
                 <label>Category<input required value={medicineForm.category} onChange={(event) => setMedicineForm({ ...medicineForm, category: event.target.value })} /></label>
                 <button className="primary-button" disabled={busy}>Add catalog medicine <Plus size={15} /></button>
               </form>
-              <div className="table-wrap"><table><thead><tr><th>MEDICINE</th><th>GENERIC NAME</th><th>FORM</th><th>PHARMACIES WITH STOCK</th><th>TOTAL REPORTED STOCK</th><th>STATUS</th></tr></thead><tbody>{adminReport.medicines.map((medicine) => <tr key={medicine.id}><td><strong>{medicine.name} {medicine.strength}</strong><small>{medicine.category}</small></td><td>{medicine.generic_name}</td><td>{medicine.form}</td><td>{medicine.pharmacies_with_stock}</td><td>{medicine.total_stock}</td><td><span className={`status-tag ${medicine.pharmacies_with_stock ? 'accepted' : 'rejected'}`}>{medicine.pharmacies_with_stock ? 'Available' : 'Unavailable'}</span></td></tr>)}</tbody></table></div>
+              <div className="catalog-search-row">
+                <label className="catalog-search"><Search size={15} /><input aria-label="Search medicine catalog" value={medicineCatalogSearch} onChange={(event) => setMedicineCatalogSearch(event.target.value)} placeholder="Search name, generic, strength, or alias" /></label>
+                <span className="request-count">{filteredCatalogMedicines.length} of {adminReport.medicines.length} medicines</span>
+              </div>
+              <div className="table-wrap"><table><thead><tr><th>MEDICINE</th><th>GENERIC NAME</th><th>FORM</th><th>PHARMACIES WITH STOCK</th><th>TOTAL REPORTED STOCK</th><th>STATUS</th></tr></thead><tbody>{filteredCatalogMedicines.length ? filteredCatalogMedicines.map((medicine) => <tr key={medicine.id}><td><strong>{medicine.name} {medicine.strength}</strong><small>{medicine.category}</small></td><td>{medicine.generic_name}</td><td>{medicine.form}</td><td>{medicine.pharmacies_with_stock}</td><td>{medicine.total_stock}</td><td><span className={`status-tag ${medicine.pharmacies_with_stock ? 'accepted' : 'rejected'}`}>{medicine.pharmacies_with_stock ? 'Available' : 'Unavailable'}</span></td></tr>) : <tr><td className="catalog-empty" colSpan="6">{catalogQuery ? `No catalog entries match "${medicineCatalogSearch}". Add it using the form above if it is missing.` : 'No medicines are in the catalog yet.'}</td></tr>}</tbody></table></div>
             </section>
           )}
 
