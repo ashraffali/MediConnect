@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import {
   Activity, ArrowDownUp, ArrowLeft, ArrowRight, Bell, Building2, Check, CheckCheck,
-  ChevronDown, Clock3, Cross, Download, Heart, LayoutDashboard, LogOut, MapPin,
+  ChevronDown, Clock3, Cross, Download, Eye, EyeOff, Heart, LayoutDashboard, LogOut, MapPin,
   Minus, Package, Phone, Plus, Search, ShieldCheck, Siren, Truck, Users, X,
 } from 'lucide-react';
 import './platform.css';
@@ -57,6 +57,8 @@ function App() {
   const [page, setPage] = useState('search');
   const [authMode, setAuthMode] = useState('login');
   const [authRole, setAuthRole] = useState('patient');
+  const [showPassword, setShowPassword] = useState(false);
+  const [lampOn, setLampOn] = useState(true);
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '', pharmacyName: '', address: '', phone: '', license: '' });
   const [search, setSearch] = useState('');
   const [strengthFilter, setStrengthFilter] = useState('');
@@ -422,27 +424,47 @@ function App() {
 
   if (!user) {
     return (
-      <div className="auth-screen">
-        <div className="auth-orbit auth-orbit-one" /><div className="auth-orbit auth-orbit-two" />
-        <div className="auth-brand"><span className="brand-mark"><Cross size={19} strokeWidth={3} /></span><span>medi<span>connect</span></span></div>
+      <div className={`auth-screen${lampOn ? '' : ' lamp-off'}`}>
+        <button className="auth-theme-button" type="button" aria-label="Toggle lamp" onClick={() => setLampOn((current) => !current)}><span /></button>
         <div className="auth-layout">
-          <section className="auth-intro"><p className="platform-kicker">LOCAL CARE, CONNECTED</p><h1>Medicine access<br /><em>without the runaround.</em></h1><p>Search verified pharmacies, see stock before you go, and keep every request in one place.</p><div className="auth-points"><span><Check size={15} /> Stock and price comparison</span><span><Check size={15} /> Pharmacy-confirmed reservations</span><span><Check size={15} /> Inventory freshness indicators</span></div></section>
-          <section className="auth-card">
-            <div className="auth-tabs"><button className={authMode === 'login' ? 'selected' : ''} onClick={() => setAuthMode('login')}>Sign in</button><button className={authMode === 'register' ? 'selected' : ''} onClick={() => setAuthMode('register')}>Create account</button></div>
-            {authMode === 'register' && <div className="role-switch"><button className={authRole === 'patient' ? 'selected' : ''} onClick={() => setAuthRole('patient')}>Patient</button><button className={authRole === 'pharmacy' ? 'selected' : ''} onClick={() => setAuthRole('pharmacy')}>Pharmacy</button></div>}
-            <h2>{authMode === 'login' ? 'Welcome back.' : authRole === 'pharmacy' ? 'Register your pharmacy.' : 'Join MediConnect.'}</h2><p className="auth-subtitle">{authMode === 'login' ? 'Sign in to your account to continue.' : 'Your details are only shared with your care network.'}</p>
+          <section className="auth-art" aria-label="MediConnect">
+            <div className="auth-plate" aria-hidden="true"><div className="auth-plate-inner" /></div>
+            <div className="auth-cone" aria-hidden="true" />
+            <svg className="auth-lamp" viewBox="0 0 240 364" role="img" aria-label="Desk lamp">
+              <path d="M52 49H188C188 49 168 75 120 75C72 75 52 49 52 49Z" fill="#3a4f62" />
+              <rect x="48" y="46" width="144" height="12" rx="6" fill="#4a6174" />
+              <ellipse cx="120" cy="46" rx="72" ry="24" fill="#5a6f7d" />
+              <ellipse cx="120" cy="50" rx="58" ry="16" fill="#6d5d50" />
+              <circle cx="120" cy="49" rx="8" fill="#f7ca72" />
+              <rect x="112" y="57" width="16" height="118" rx="8" fill="#6d7d88" />
+              <circle cx="120" cy="177" r="18" fill="#bdc7cc" />
+              <path d="M120 177L166 255" stroke="#6d7d88" strokeWidth="16" strokeLinecap="round" />
+              <circle cx="166" cy="255" r="17" fill="#bdc7cc" />
+              <path d="M166 255L78 318" stroke="#6d7d88" strokeWidth="16" strokeLinecap="round" />
+              <ellipse cx="78" cy="320" rx="68" ry="20" fill="#37485a" />
+            </svg>
+          </section>
+          <main className="auth-card">
+            <div className="auth-tabs"><button type="button" className={authMode === 'login' ? 'selected' : ''} onClick={() => setAuthMode('login')}>Sign In</button><button type="button" className={authMode === 'register' ? 'selected' : ''} onClick={() => setAuthMode('register')}>Create Account</button></div>
+            {authMode === 'register' && <div className="role-switch"><button type="button" className={authRole === 'patient' ? 'selected' : ''} onClick={() => setAuthRole('patient')}>Patient</button><button type="button" className={authRole === 'pharmacy' ? 'selected' : ''} onClick={() => setAuthRole('pharmacy')}>Pharmacy</button></div>}
+            <h1 id="title">{authMode === 'login' ? 'Welcome back!' : authRole === 'pharmacy' ? 'Register your pharmacy.' : 'Join MediConnect.'}</h1>
+            <p className="auth-subtitle">{authMode === 'login' ? 'Enter your credentials to enter the studio.' : 'Register your studio access credentials.'}</p>
             <form className="auth-form" onSubmit={submitAuth}>
-              {authMode === 'register' && <label>{authRole === 'pharmacy' ? 'Manager name' : 'Full name'}<input required value={authForm.name} onChange={(event) => setAuthForm({ ...authForm, name: event.target.value })} placeholder="Jamie Davis" /></label>}
+              {authMode === 'register' && <label>{authRole === 'pharmacy' ? 'Manager name' : 'Full name'}<input required value={authForm.name} onChange={(event) => setAuthForm({ ...authForm, name: event.target.value })} placeholder="Elena Vance" /></label>}
               {authMode === 'register' && authRole === 'pharmacy' && <><label>Pharmacy name<input required value={authForm.pharmacyName} onChange={(event) => setAuthForm({ ...authForm, pharmacyName: event.target.value })} placeholder="Community Pharmacy" /></label><label>Indian address<input required value={authForm.address} onChange={(event) => setAuthForm({ ...authForm, address: event.target.value })} placeholder="Area, city, state, PIN code" /></label><div className="auth-two"><label>Contact phone (+91)<input required value={authForm.phone} onChange={(event) => setAuthForm({ ...authForm, phone: event.target.value })} placeholder="+91 98765 43210" /></label><label>License / registration<input required value={authForm.license} onChange={(event) => setAuthForm({ ...authForm, license: event.target.value })} placeholder="License number" /></label></div></>}
-              <label>Email address<input type="email" required autoComplete="email" value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="you@example.com" /></label>
-              <label>Password<input type="password" required minLength="8" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="At least 8 characters" /></label>
+              <label>Email address<input type="email" required autoComplete="email" value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="architect@codecraft.studio" /></label>
+              <label>Password
+                <div className="password-box">
+                  <input type={showPassword ? 'text' : 'password'} required minLength="8" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="Enter password" />
+                  <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword((current) => !current)}>{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>
+                </div>
+              </label>
               {error && <p className="form-error">{error}</p>}
               <button className="primary-button auth-submit" disabled={busy}>{busy ? 'Please wait...' : authMode === 'login' ? 'Sign in' : 'Create account'} <ArrowRight size={16} /></button>
             </form>
             <div className="demo-login"><span>DEMO ACCOUNTS</span><div>{DEMO_ACCOUNTS.map((account) => <button key={account.role} onClick={() => chooseDemo(account)}>{account.role}</button>)}</div></div>
-          </section>
+          </main>
         </div>
-        <footer className="auth-foot"><span>MEDICONNECT <b>/</b> FIND CARE, FASTER</span><span>Pharmacy registrations require admin verification.</span></footer>
       </div>
     );
   }
